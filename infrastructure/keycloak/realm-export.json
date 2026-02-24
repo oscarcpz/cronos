@@ -1,0 +1,135 @@
+{
+  "realm": "cronos",
+  "enabled": true,
+  "displayName": "Cronos",
+  "displayNameHtml": "<b>Cronos</b>",
+  "loginTheme": "keycloak",
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": true,
+  "accessTokenLifespan": 1800,
+  "ssoSessionIdleTimeout": 28800,
+  "ssoSessionMaxLifespan": 86400,
+  "offlineSessionIdleTimeout": 2592000,
+  "clients": [
+    {
+      "clientId": "cronos-frontend",
+      "name": "Cronos Frontend",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:4200/*",
+        "http://cronos-ui/*"
+      ],
+      "webOrigins": [
+        "http://localhost:4200",
+        "http://cronos-ui"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "protocol": "openid-connect"
+    },
+    {
+      "clientId": "cronos-api",
+      "name": "Cronos API",
+      "enabled": true,
+      "bearerOnly": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "protocol": "openid-connect"
+    }
+  ],
+  "roles": {
+    "realm": [
+      {
+        "name": "ADMIN",
+        "description": "Administrador con acceso total"
+      },
+      {
+        "name": "MANAGER",
+        "description": "Manager / Responsable de proyectos y equipos"
+      },
+      {
+        "name": "EMPLEADO",
+        "description": "Empleado - imputación de horas y gestión propia"
+      },
+      {
+        "name": "FINANCIERO",
+        "description": "Financiero / Contabilidad - acceso a datos económicos"
+      }
+    ]
+  },
+  "users": [
+    {
+      "username": "admin",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "admin@cronos.local",
+      "firstName": "Admin",
+      "lastName": "Cronos",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["ADMIN"]
+    },
+    {
+      "username": "manager",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "manager@cronos.local",
+      "firstName": "Manager",
+      "lastName": "Cronos",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "manager123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["MANAGER"]
+    },
+    {
+      "username": "empleado",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "empleado@cronos.local",
+      "firstName": "Empleado",
+      "lastName": "Demo",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "empleado123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["EMPLEADO"]
+    },
+    {
+      "username": "financiero",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "financiero@cronos.local",
+      "firstName": "Financiero",
+      "lastName": "Demo",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "financiero123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["FINANCIERO"]
+    }
+  ]
+}

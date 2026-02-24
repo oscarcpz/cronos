@@ -1,0 +1,229 @@
+// Cronos Global Styles
+
+// Bootstrap variables override
+$primary: #2563eb;
+$secondary: #64748b;
+$success: #16a34a;
+$danger: #dc2626;
+$warning: #d97706;
+$info: #0891b2;
+
+// Custom variables
+:root {
+  --sidebar-width: 260px;
+  --topbar-height: 64px;
+  --cronos-primary: #2563eb;
+  --cronos-bg: #f1f5f9;
+  --cronos-card-bg: #ffffff;
+  --cronos-text: #1e293b;
+  --cronos-text-muted: #64748b;
+  --cronos-border: #e2e8f0;
+}
+
+// Base styles
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--cronos-bg);
+  color: var(--cronos-text);
+  margin: 0;
+  padding: 0;
+}
+
+// Cards
+.cronos-card {
+  background: var(--cronos-card-bg);
+  border-radius: 12px;
+  border: 1px solid var(--cronos-border);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  padding: 1.5rem;
+}
+
+// KPI Cards
+.kpi-card {
+  background: var(--cronos-card-bg);
+  border-radius: 12px;
+  border: 1px solid var(--cronos-border);
+  padding: 1.25rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  .kpi-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--cronos-primary);
+  }
+
+  .kpi-label {
+    font-size: 0.875rem;
+    color: var(--cronos-text-muted);
+    margin-top: 0.25rem;
+  }
+
+  .kpi-icon {
+    font-size: 2rem;
+    opacity: 0.8;
+  }
+}
+
+// Status badges
+.badge-abierto {
+  background-color: #d1fae5;
+  color: #065f46;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.badge-cerrado {
+  background-color: #fee2e2;
+  color: #991b1b;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.badge-activo {
+  background-color: #d1fae5;
+  color: #065f46;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.badge-inactivo {
+  background-color: #f1f5f9;
+  color: #64748b;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+// Tables
+.cronos-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    background-color: #f8fafc;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--cronos-text-muted);
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--cronos-border);
+  }
+
+  td {
+    padding: 0.875rem 1rem;
+    border-bottom: 1px solid var(--cronos-border);
+    font-size: 0.9rem;
+  }
+
+  tr:hover td {
+    background-color: #f8fafc;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+// Page header
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+
+  h1, h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--cronos-text);
+    margin: 0;
+  }
+}
+
+// Buttons
+.btn-cronos-primary {
+  background-color: var(--cronos-primary);
+  border-color: var(--cronos-primary);
+  color: white;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+
+  &:hover {
+    background-color: #1d4ed8;
+    border-color: #1d4ed8;
+    color: white;
+  }
+}
+
+// Form controls
+.form-control, .form-select {
+  border-radius: 8px;
+  border-color: var(--cronos-border);
+
+  &:focus {
+    border-color: var(--cronos-primary);
+    box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.15);
+  }
+}
+
+// Loading spinner
+.loading-overlay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+}
+
+// Empty state
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  color: var(--cronos-text-muted);
+
+  i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.4;
+  }
+
+  p {
+    font-size: 1rem;
+    margin: 0;
+  }
+}
+
+// Pagination
+.cronos-pagination {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}

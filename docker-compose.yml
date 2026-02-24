@@ -1,0 +1,122 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: cronos-postgres
+    environment:
+      POSTGRES_DB: cronos
+      POSTGRES_USER: cronos
+      POSTGRES_PASSWORD: cronos_secret
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infrastructure/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cronos"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - cronos-network
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:23.0
+    container_name: cronos-keycloak
+    command: start-dev --import-realm
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/cronos_keycloak
+      KC_DB_USERNAME: cronos
+      KC_DB_PASSWORD: cronos_secret
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+      KC_HOSTNAME: localhost
+      KC_HOSTNAME_STRICT: "false"
+      KC_HOSTNAME_STRICT_HTTPS: "false"
+      KC_HTTP_ENABLED: "true"
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./infrastructure/keycloak:/opt/keycloak/data/import
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - cronos-network
+
+  cronos-api:
+    build:
+      context: ./backend/cronos-api
+      dockerfile: Dockerfile
+    container_name: cronos-api
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/cronos
+      SPRING_DATASOURCE_USERNAME: cronos
+      SPRING_DATASOURCE_PASSWORD: cronos_secret
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://keycloak:8080/realms/cronos/protocol/openid-connect/certs
+      CORS_ALLOWED_ORIGINS: http://localhost:4200
+    ports:
+      - "8090:8090"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+    networks:
+      - cronos-network
+
+  cronos-ui:
+    build:
+      context: ./frontend/cronos-ui
+      dockerfile: Dockerfile
+    container_name: cronos-ui
+    ports:
+      - "4200:80"
+    depends_on:
+      - cronos-api
+    networks:
+      - cronos-network
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: cronos-prometheus
+    volumes:
+      - ./infrastructure/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+    ports:
+      - "9090:9090"
+    depends_on:
+      - cronos-api
+    networks:
+      - cronos-network
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: cronos-grafana
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_INSTALL_PLUGINS: grafana-clock-panel
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./infrastructure/grafana/provisioning:/etc/grafana/provisioning
+    depends_on:
+      - prometheus
+    networks:
+      - cronos-network
+
+volumes:
+  postgres_data:
+  prometheus_data:
+  grafana_data:
+
+networks:
+  cronos-network:
+    driver: bridge
